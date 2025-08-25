@@ -1,0 +1,28 @@
+import streamlit as st
+
+st.title("Boolean Search Generator")
+
+role = st.text_input("Enter Role (e.g., VP, Director)")
+industry = st.text_input("Enter Industry Keywords (e.g., Smart Venues, Hospitality)")
+location = st.text_input("Enter Location (e.g., Mumbai, India)")
+
+competitor_exclusions = [
+    "Accenture", "TCS", "Wipro", "McKinsey", "Deloitte",
+    "Capgemini", "Capgemini Invent", "frog", "Synapse", "Cambridge Consultants"
+]
+
+entry_level_exclusions = ["Intern", "Junior", "Associate"]
+
+if role and industry and location:
+    exclusions = entry_level_exclusions + competitor_exclusions
+    exclusion_str = ' OR '.join([f'"{e}"' for e in exclusions])
+    exclusion_google = ' '.join([f'-{e}' for e in exclusions])
+
+    linkedin_boolean = f'("{role}" OR "Director" OR "Head") AND ("{industry}") AND ("{location}") NOT ({exclusion_str})'
+    google_boolean = f'("{role}" OR "Director") AND ("{industry}") AND ("{location}") {exclusion_google}'
+
+    st.subheader("🔗 LinkedIn Boolean Search")
+    st.code(linkedin_boolean)
+
+    st.subheader("🌐 Google Boolean Search")
+    st.code(google_boolean)
